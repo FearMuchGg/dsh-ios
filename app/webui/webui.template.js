@@ -225,6 +225,9 @@
     }
 
     function startObserving() {
+        // Второй шанс для стиля: на atDocumentStart документа могло ещё не
+        // быть в той степени, в какой он нужен appendChild.
+        applyStyles();
         translateTree(doc.body);
         var observer = new MutationObserver(function (records) {
             for (var i = 0; i < records.length; i++) {
@@ -253,10 +256,14 @@
 
     function applyStyles() {
         if (!CSS || doc.getElementById('dsh-ios-webui-style')) return;
+        // На atDocumentStart ни <head>, ни <html> может ещё не быть; тогда
+        // стиль откладывается до следующего вызова (см. startObserving).
+        var parent = doc.head || doc.documentElement;
+        if (!parent || typeof parent.appendChild !== 'function') return;
         var style = doc.createElement('style');
         style.id = 'dsh-ios-webui-style';
         style.textContent = CSS;
-        (doc.head || doc.documentElement).appendChild(style);
+        parent.appendChild(style);
     }
 
     function applyLanguageTag() {
