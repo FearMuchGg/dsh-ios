@@ -1,0 +1,217 @@
+# Сборка DSHIOS (DeepSeek Harness для iPad/iPhone) на GitHub Actions.
+#
+# Приложение — обычный iOS-проект на Objective-C, но собирается не «из коробки»:
+#   1. iSH-ARM64 — host-arm64 сборка (meson + ninja + ld.lld), x86_64-слайсы
+#      запрещены в app/AppDSH.xcconfig, поэтому раннер обязательно Apple Silicon;
+#   2. в бандл кладётся build/root.tar.gz — Alpine + Node 22 + dsh, который
+#      scripts/build-rootfs.sh собирает внутри того же эмулятора на macOS;
+#   3. DSH.xcodeproj генерируется Ruby-гемом xcodeproj (make project).
+#
+# Итог — unsigned IPA (Payload/DSH.app без подписи). Он собирается без
+# Apple Developer Team и без секретов; установить его можно после подписи
+# (Sideloadly/AltStore/TrollStore или своим сертификатом). Для подписанного
+# IPA нужны сертификат .p12 и provisioning profile в Secrets — это отдельный
+# шаг, который сюда намеренно не добавлен, чтобы сборка не требовала аккаунта.
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: "После сборки запустить DSHTests на симуляторе (долго)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    name: DSHIOS · unsigned IPA
+    # xcode-27 — публичный preview-образ actions/runner-images: macOS 27,
+    # Xcode 27.1 по умолчанию и симуляторы iOS 27.x. Именно эта связка указана
+    # в README проекта; на macos-26 максимум Xcode 26.6.
+    runs-on: xcode-27
+    timeout-minutes: 120
+    env:
+      # Не тратим время на автообновление Homebrew и подсказки.
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+    steps:
+      - name: Получить исходники
+        uses: actions/checkout@v7
+
+      - name: Показать инструменты раннера
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcode-select -p
+          xcrun simctl list runtimes
+          node --version
+          npm --version
+          ruby --version
+          brew --version | head -n 1
+
+      - name: Установить meson, ninja и lld
+        run: |
+          set -euo pipefail
+          brew install meson lld
+          lld_bin="$(brew --prefix lld)/bin"
+          export PATH="$lld_bin:$PATH"
+          echo "$lld_bin" >> "$GITHUB_PATH"
+          # ld.lld обязателен: без него не собирается гостевое VDSO,
+          # а без VDSO не запускается ни один процесс в госте.
+          for tool in meson ninja ld.lld; do
+            command -v "$tool" >/dev/null || { echo "::error::не найден $tool"; exit 1; }
+          done
+
+      - name: Установить Ruby-гем xcodeproj
+        run: |
+          set -euo pipefail
+          # Ставим гем в отдельный каталог, чтобы не зависеть от прав на
+          # системный Ruby и не использовать sudo. GEM_PATH публикуем в
+          # последующие шаги через GITHUB_ENV.
+          gem_home="$HOME/.gem-ci"
+          gem install --install-dir "$gem_home" --no-document xcodeproj
+          gem_path="$gem_home:$(ruby -e 'puts Gem.default_dir')"
+          echo "GEM_PATH=$gem_path" >> "$GITHUB_ENV"
+          echo "$gem_home/bin" >> "$GITHUB_PATH"
+          GEM_PATH="$gem_path" ruby -e 'require "xcodeproj"; puts "xcodeproj #{Xcodeproj::VERSION}"'
+
+      - name: Восстановить build/root.tar.gz из кэша
+        id: rootfs-cache
+        uses: actions/cache@v6
+        with:
+          path: build/root.tar.gz
+          # Ключ зависит только от входов гостевого образа: pinned npm-дерева,
+          # overlay, патча rootfs и самого скрипта сборки.
+          key: dsh-rootfs-${{ hashFiles('rootfs/staging/package-lock.json', 'rootfs/staging/package.json', 'rootfs/overlay/**', 'ish-arm64/app/RootfsPatch.bundle/**', 'scripts/build-rootfs.sh') }}
+
+      - name: Собрать iSH CLI и гостевой rootfs
+        if: steps.rootfs-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          # make rootfs сам собирает emulator CLI (meson/ninja/ld.lld),
+          # затем Alpine + Node 22 + dsh внутри iSH и упаковывает
+          # build/root.tar.gz (~81 MB). Нужен интернет — он есть у раннера.
+          make rootfs
+          test -s build/root.tar.gz
+          shasum -a 256 build/root.tar.gz
+
+      - name: Сгенерировать Xcode-проект
+        run: |
+          set -euo pipefail
+          make project
+
+      - name: Проверить генератор и манифест возможностей
+        run: |
+          set -euo pipefail
+          # Генератор должен быть воспроизводимым (два прогона — одинаковый
+          # pbxproj/схема), а docs/capabilities.json — совпадать с app и гостем.
+          tests/scripts-test.sh
+
+      - name: Собрать архив для iOS-устройства
+        timeout-minutes: 60
+        run: |
+          set -o pipefail
+          mkdir -p build
+          # generic/platform=iOS — сборка под реальное устройство (arm64).
+          # CODE_SIGNING_ALLOWED=NO отключает подпись: на этом шаге нет ни
+          # сертификата, ни provisioning profile. Архив получается unsigned,
+          # и из него ниже собирается unsigned IPA.
+          xcodebuild \
+            -project DSH.xcodeproj \
+            -scheme DSH \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/DSH.xcarchive \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            archive 2>&1 | tee build/xcodebuild.log
+
+      - name: Упаковать IPA
+        run: |
+          set -euo pipefail
+          app="build/DSH.xcarchive/Products/Applications/DSH.app"
+          test -d "$app"
+          test -x "$app/DSH"
+          # Copy DSH Root кладёт гостевой образ и его SHA-256 в бандл;
+          # без них приложение запустится, но harness не поднимется.
+          test -f "$app/root.tar.gz"
+          test -f "$app/root.tar.gz.sha256"
+          echo "root.tar.gz: $(du -h "$app/root.tar.gz" | cut -f1)"
+
+          # Структура IPA — Payload/DSH.app; никаких ExportOptions и подписи.
+          rm -rf build/ipa
+          mkdir -p build/ipa/Payload
+          cp -R "$app" build/ipa/Payload/
+          ( cd build/ipa && zip -qry ../DSH-unsigned.ipa Payload )
+
+          test -f build/DSH-unsigned.ipa
+          unzip -l build/DSH-unsigned.ipa | head -n 12
+          lipo -info "$app/DSH"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist"
+          echo "IPA: $(du -h build/DSH-unsigned.ipa | cut -f1)"
+
+      - name: Запустить DSHTests (по запросу)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests }}
+        timeout-minutes: 90
+        run: |
+          set -o pipefail
+          sim="$(scripts/pick-simulator.sh)"
+          echo "Симулятор: $sim"
+          xcrun simctl boot "$sim" 2>/dev/null || true
+          xcrun simctl bootstatus "$sim" -b
+          # DSHTests — hosted-тесты в приложении: они поднимают настоящий
+          # guest, проверяют dsh-serve, self-test и мост возможностей.
+          xcodebuild \
+            -project DSH.xcodeproj \
+            -scheme DSH \
+            -configuration Release \
+            -destination "platform=iOS Simulator,name=$sim" \
+            -derivedDataPath build/DerivedData \
+            -only-testing:DSHTests \
+            -collect-test-diagnostics never \
+            -resultBundlePath build/test-sim.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            test 2>&1 | tee build/xcodebuild-test.log
+
+      - name: Сохранить IPA и логи
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dsh-ios-ipa
+          path: |
+            build/DSH-unsigned.ipa
+            build/xcodebuild.log
+            build/xcodebuild-test.log
+            build/test-sim.xcresult
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Итог сборки
+        if: always()
+        run: |
+          {
+            echo "## DSHIOS"
+            echo ""
+            echo "- Раннер: \`${{ runner.os }}\` / \`${{ runner.arch }}\`"
+            echo "- Xcode: \`$(xcodebuild -version | tr '\n' ' ')\`"
+            if [ -f build/root.tar.gz ]; then
+              echo "- root.tar.gz: $(du -h build/root.tar.gz | cut -f1)"
+            fi
+            if [ -f build/DSH-unsigned.ipa ]; then
+              echo "- IPA: $(du -h build/DSH-unsigned.ipa | cut -f1) (unsigned)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
