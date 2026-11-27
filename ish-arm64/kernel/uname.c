@@ -15,15 +15,21 @@ const char *uname_version = "SUPER AWESOME";
 const char *uname_hostname_override = NULL;
 
 void do_uname(struct uname *uts) {
-    struct utsname real_uname;
-    uname(&real_uname);
+    struct utsname real_uname = {0};
+    if (uname(&real_uname) != 0)
+        snprintf(real_uname.nodename, sizeof(real_uname.nodename), "ish");
     const char *hostname = real_uname.nodename;
     if (uname_hostname_override)
         hostname = uname_hostname_override;
 
     memset(uts, 0, sizeof(struct uname));
     strcpy(uts->system, "Linux");
-    strcpy(uts->hostname, hostname);
+    // hostname приходит извне (host uname или override приложения) и может
+    // быть длиннее гостевого поля в 65 байт. На раннере GitHub Actions
+    // macOS 27 имя хоста длиннее, и strcpy() ловил __chk_fail_overflow
+    // прямо в sys_uname — гость не успевал запустить даже /bin/sh.
+    // Обрезаем так же, как ядро Linux поступает с длинным sethostname().
+    snprintf(uts->hostname, sizeof(uts->hostname), "%s", hostname);
     strcpy(uts->release, "4.20.69-ish");
     snprintf(uts->version, sizeof(uts->version), "%s %s %s", uname_version, __DATE__, __TIME__);
 #if defined(GUEST_ARM64)
