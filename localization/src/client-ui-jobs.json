@@ -1,0 +1,62 @@
+{
+ "count.live.one": {
+  "zh": "{count} 个后台任务运行中",
+  "en": "{count} background job running"
+ },
+ "count.live.other": {
+  "zh": "{count} 个后台任务运行中",
+  "en": "{count} background jobs running"
+ },
+ "count.idle.one": {
+  "zh": "{count} 个后台任务",
+  "en": "{count} background job"
+ },
+ "count.idle.other": {
+  "zh": "{count} 个后台任务",
+  "en": "{count} background jobs"
+ },
+ "list.aria": {
+  "zh": "后台任务",
+  "en": "Background jobs"
+ },
+ "status.running": {
+  "zh": "运行中",
+  "en": "running"
+ },
+ "status.stopping": {
+  "zh": "正在停止",
+  "en": "stopping"
+ },
+ "status.completed": {
+  "zh": "已完成",
+  "en": "completed"
+ },
+ "status.killed": {
+  "zh": "已取消",
+  "en": "cancelled"
+ },
+ "status.failed": {
+  "zh": "已失败",
+  "en": "failed"
+ },
+ "duration.seconds": {
+  "zh": "{seconds}秒",
+  "en": "{seconds}s"
+ },
+ "duration.minutes": {
+  "zh": "{minutes}分{seconds}秒",
+  "en": "{minutes}m {seconds}s"
+ },
+ "duration.hours": {
+  "zh": "{hours}小时{minutes}分",
+  "en": "{hours}h {minutes}m"
+ },
+ "duration.title.live": {
+  "zh": "已运行 {duration}",
+  "en": "Running for {duration}"
+ },
+ "duration.title.done": {
+  "zh": "耗时 {duration}",
+  "en": "Took {duration}"
+ }
+}

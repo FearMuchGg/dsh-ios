@@ -1,0 +1,98 @@
+{
+ "ok": {
+  "zh": "确定",
+  "en": "OK"
+ },
+ "cancel": {
+  "zh": "取消",
+  "en": "Cancel"
+ },
+ "close": {
+  "zh": "关闭",
+  "en": "Close"
+ },
+ "copy": {
+  "zh": "复制",
+  "en": "Copy"
+ },
+ "copied": {
+  "zh": "复制成功",
+  "en": "Copied"
+ },
+ "retry": {
+  "zh": "重试",
+  "en": "Retry"
+ },
+ "loading": {
+  "zh": "加载中…",
+  "en": "Loading…"
+ },
+ "load.failed": {
+  "zh": "加载失败",
+  "en": "Failed to load"
+ },
+ "submit": {
+  "zh": "提交",
+  "en": "Submit"
+ },
+ "submitting": {
+  "zh": "正在提交…",
+  "en": "Submitting…"
+ },
+ "next": {
+  "zh": "下一步",
+  "en": "Next"
+ },
+ "previous": {
+  "zh": "上一步",
+  "en": "Previous"
+ },
+ "skip": {
+  "zh": "跳过",
+  "en": "Skip"
+ },
+ "delete": {
+  "zh": "删除",
+  "en": "Delete"
+ },
+ "edit": {
+  "zh": "编辑",
+  "en": "Edit"
+ },
+ "save": {
+  "zh": "保存",
+  "en": "Save"
+ },
+ "search": {
+  "zh": "搜索",
+  "en": "Search"
+ },
+ "more": {
+  "zh": "更多",
+  "en": "More"
+ },
+ "collapse": {
+  "zh": "收起",
+  "en": "Collapse"
+ },
+ "expand": {
+  "zh": "展开",
+  "en": "Expand"
+ },
+ "back": {
+  "zh": "返回",
+  "en": "Back"
+ },
+ "unknown": {
+  "zh": "未知",
+  "en": "Unknown"
+ },
+ "none": {
+  "zh": "无",
+  "en": "None"
+ },
+ "truncated": {
+  "zh": "已截断",
+  "en": "Truncated"
+ }
+}

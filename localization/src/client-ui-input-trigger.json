@@ -1,0 +1,22 @@
+{
+ "command": {
+  "zh": "命令",
+  "en": "Commands"
+ },
+ "skill": {
+  "zh": "技能",
+  "en": "Skills"
+ },
+ "subagent": {
+  "zh": "子智能体",
+  "en": "Subagents"
+ },
+ "loading": {
+  "zh": "正在加载…",
+  "en": "Loading…"
+ },
+ "suggestions.aria": {
+  "zh": "触发候选建议",
+  "en": "Trigger suggestions"
+ }
+}

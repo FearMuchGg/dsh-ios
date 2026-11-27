@@ -1,0 +1,18 @@
+{
+ "session.new": {
+  "zh": "新会话",
+  "en": "New Session"
+ },
+ "session.new.label": {
+  "zh": "新建会话",
+  "en": "New session"
+ },
+ "toggle.open": {
+  "zh": "打开侧边栏",
+  "en": "Open sidebar"
+ },
+ "toggle.collapse": {
+  "zh": "收起侧边栏",
+  "en": "Collapse sidebar"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "command.description": "Выбор модели для этого сеанса",
+ "option.loadError": "Не удалось загрузить каталог: {message}",
+ "trigger.fallback": "Выбрать модель",
+ "trigger.selectAria": "Выбрать модель",
+ "trigger.aria": "Выбрать модель, текущая {model}",
+ "trigger.ariaEffort": "Выбрать модель, текущая {model}, уровень рассуждений {effort}",
+ "menu.aria": "Модель и уровень рассуждений",
+ "menu.model": "Модель",
+ "menu.effort": "Уровень рассуждений",
+ "effort.providerDefault": "По умолчанию",
+ "status.loading": "Обновление списка моделей…",
+ "error.action": "Ошибка операции с моделью: {message}",
+ "action.reload": "Перезагрузить",
+ "warning.groupLoad": "Не удалось загрузить {name}: {message}",
+ "empty.models": "Нет доступных моделей.",
+ "blocked.composer": "Эта модель недоступна — выберите модель, чтобы продолжить",
+ "empty.efforts": "Для этой модели нет уровней рассуждений."
+}

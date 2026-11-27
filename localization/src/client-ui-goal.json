@@ -1,0 +1,46 @@
+{
+ "phase.active": {
+  "zh": "进行中的目标",
+  "en": "Ongoing Goal"
+ },
+ "phase.paused": {
+  "zh": "已暂停的目标",
+  "en": "Paused Goal"
+ },
+ "phase.blocked": {
+  "zh": "受阻的目标",
+  "en": "Blocked Goal"
+ },
+ "objective.aria": {
+  "zh": "目标内容",
+  "en": "Goal objective"
+ },
+ "commandInput.aria": {
+  "zh": "命令输入",
+  "en": "Command input"
+ },
+ "action.save": {
+  "zh": "保存目标",
+  "en": "Save goal"
+ },
+ "action.cancel": {
+  "zh": "取消编辑",
+  "en": "Cancel edit"
+ },
+ "action.pause": {
+  "zh": "暂停目标",
+  "en": "Pause goal"
+ },
+ "action.resume": {
+  "zh": "恢复目标",
+  "en": "Resume goal"
+ },
+ "action.edit": {
+  "zh": "编辑目标",
+  "en": "Edit goal"
+ },
+ "action.clear": {
+  "zh": "清除目标",
+  "en": "Clear goal"
+ }
+}

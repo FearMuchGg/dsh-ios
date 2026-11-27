@@ -1,0 +1,58 @@
+{
+ "view.trajectory": {
+  "zh": "轨迹",
+  "en": "Trajectory"
+ },
+ "toolbar.aria": {
+  "zh": "轨迹工具栏",
+  "en": "Trajectory toolbar"
+ },
+ "toolbar.duration": {
+  "zh": "Duration",
+  "en": "Duration"
+ },
+ "toolbar.useActualDuration": {
+  "zh": "Use actual duration",
+  "en": "Use actual duration"
+ },
+ "toolbar.useEqualWidth": {
+  "zh": "Use equal-width operations",
+  "en": "Use equal-width operations"
+ },
+ "toolbar.actualTime": {
+  "zh": "实际时间",
+  "en": "Actual time"
+ },
+ "toolbar.turns": {
+  "zh": "Turns",
+  "en": "Turns"
+ },
+ "toolbar.expandTurns": {
+  "zh": "Expand turns",
+  "en": "Expand turns"
+ },
+ "toolbar.collapseTurns": {
+  "zh": "Collapse turns",
+  "en": "Collapse turns"
+ },
+ "toolbar.calls": {
+  "zh": "Calls",
+  "en": "Calls"
+ },
+ "toolbar.expandCalls": {
+  "zh": "Expand calls",
+  "en": "Expand calls"
+ },
+ "toolbar.collapseCalls": {
+  "zh": "Collapse calls",
+  "en": "Collapse calls"
+ },
+ "toolbar.search": {
+  "zh": "搜索轨迹",
+  "en": "Search trajectory"
+ },
+ "toolbar.searchPlaceholder": {
+  "zh": "搜索",
+  "en": "Search"
+ }
+}

@@ -65,12 +65,42 @@ static NSString *const kDSHUserAgentSuffix = @" DSH-iOS/1.0";
 
 #pragma mark - Building the view
 
+/// Русский интерфейс и мобильная вёрстка веб-UI dsh.
+///
+/// Скрипт собирается из app/webui (см. scripts/build-webui.mjs) и внедряется
+/// на atDocumentStart: он должен успеть перехватить window.__ModuleLoader__
+/// до загрузки клиентских модулей, иначе словари регистрируются раньше, чем
+/// слой сможет их подменить, и до первого рендера текст останется исходным.
+/// Отсутствие файла не ошибка: приложение работает и без слоя.
+- (nullable WKUserScript *)webUILayerScript {
+    static WKUserScript *script;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        NSString *path = [NSBundle.mainBundle pathForResource:@"dsh-webui" ofType:@"js"];
+        if (path.length == 0)
+            return;
+        NSString *source = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:NULL];
+        if (source.length == 0) {
+            [DSHHarness.shared.log append:@"[dsh-ios] web UI layer script missing or unreadable"];
+            return;
+        }
+        script = [[WKUserScript alloc] initWithSource:source
+                                       injectionTime:WKUserScriptInjectionTimeAtDocumentStart
+                                    forMainFrameOnly:YES];
+    });
+    return script;
+}
+
 - (void)buildWebView {
     WKWebViewConfiguration *config = [WKWebViewConfiguration new];
     config.allowsInlineMediaPlayback = YES;
     config.websiteDataStore = WKWebsiteDataStore.defaultDataStore;
     config.applicationNameForUserAgent = kDSHUserAgentSuffix;
     config.defaultWebpagePreferences.allowsContentJavaScript = YES;
+
+    WKUserScript *layer = [self webUILayerScript];
+    if (layer)
+        [config.userContentController addUserScript:layer];
     self.webView = [[WKWebView alloc] initWithFrame:CGRectZero configuration:config];
     self.webView.navigationDelegate = self;
     self.webView.UIDelegate = self;

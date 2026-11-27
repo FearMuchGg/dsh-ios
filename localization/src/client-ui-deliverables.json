@@ -1,0 +1,22 @@
+{
+ "produced.label": {
+  "zh": "产物",
+  "en": "Produced"
+ },
+ "produced.moreOne": {
+  "zh": "+ 1 个文件",
+  "en": "+ 1 file"
+ },
+ "produced.more": {
+  "zh": "+ {count} 个文件",
+  "en": "+ {count} files"
+ },
+ "produced.open": {
+  "zh": "打开 {name}",
+  "en": "Open {name}"
+ },
+ "produced.showInFolder": {
+  "zh": "在文件夹中显示",
+  "en": "Show in folder"
+ }
+}

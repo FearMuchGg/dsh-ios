@@ -114,10 +114,31 @@ jobs:
           test -s build/root.tar.gz
           shasum -a 256 build/root.tar.gz
 
+      - name: Собрать слой русского интерфейса
+        run: |
+          set -euo pipefail
+          # app/dsh-webui.js — сгенерированный файл: словари лежат в
+          # build/ru-src и build/ru-out, шаблон и CSS — в app/webui. Сборка
+          # падает, если перевод неполный или потерял подстановки.
+          node scripts/build-webui.mjs
+          ls -l app/dsh-webui.js
+
+      - name: Проверить слой интерфейса
+        run: |
+          set -euo pipefail
+          node tests/webui-test.mjs
+
       - name: Сгенерировать Xcode-проект
         run: |
           set -euo pipefail
+          # Генератор переписывает DSH.xcodeproj и подключает собранный слой
+          # интерфейса как ресурс приложения.
           make project
+
+      - name: Проверить, что слой попал в проект
+        run: |
+          set -euo pipefail
+          node tests/webui-test.mjs --expect-project
 
       - name: Проверить генератор и манифест возможностей
         run: |

@@ -1,0 +1,18 @@
+{
+ "chip.on.aria": {
+  "zh": "plan mode 已开启，按下关闭",
+  "en": "Plan mode on, press to turn off"
+ },
+ "chip.on.title": {
+  "zh": "plan mode 已开启 — 点击关闭（/plan off）",
+  "en": "Plan mode on — click to turn off (/plan off)"
+ },
+ "chip.off.aria": {
+  "zh": "plan mode 已关闭，按下开启",
+  "en": "Plan mode off, press to turn on"
+ },
+ "chip.off.title": {
+  "zh": "plan mode 已关闭 — 点击开启（/plan）",
+  "en": "Plan mode off — click to turn on (/plan)"
+ }
+}

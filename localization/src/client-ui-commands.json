@@ -1,0 +1,30 @@
+{
+ "search.placeholder": {
+  "zh": "搜索…",
+  "en": "Search…"
+ },
+ "search.aria": {
+  "zh": "筛选选项",
+  "en": "Filter options"
+ },
+ "status.loading": {
+  "zh": "正在加载选项…",
+  "en": "Loading options…"
+ },
+ "status.applying": {
+  "zh": "正在应用…",
+  "en": "Applying…"
+ },
+ "status.empty": {
+  "zh": "无选项",
+  "en": "No options"
+ },
+ "overlay.aria": {
+  "zh": "/{command} 选项",
+  "en": "/{command} options"
+ },
+ "listbox.aria": {
+  "zh": "/{command} 匹配项",
+  "en": "/{command} matches"
+ }
+}

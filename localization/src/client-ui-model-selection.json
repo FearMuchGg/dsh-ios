@@ -1,0 +1,70 @@
+{
+ "command.description": {
+  "zh": "选择本会话使用的模型",
+  "en": "Select the model for this conversation"
+ },
+ "option.loadError": {
+  "zh": "目录加载失败：{message}",
+  "en": "Catalog failed to load: {message}"
+ },
+ "trigger.fallback": {
+  "zh": "选择模型",
+  "en": "Select model"
+ },
+ "trigger.selectAria": {
+  "zh": "选择模型",
+  "en": "Select model"
+ },
+ "trigger.aria": {
+  "zh": "选择模型，当前 {model}",
+  "en": "Select model, current {model}"
+ },
+ "trigger.ariaEffort": {
+  "zh": "选择模型，当前 {model}，推理等级 {effort}",
+  "en": "Select model, current {model}, reasoning effort {effort}"
+ },
+ "menu.aria": {
+  "zh": "模型与推理等级",
+  "en": "Model and reasoning effort"
+ },
+ "menu.model": {
+  "zh": "模型",
+  "en": "Model"
+ },
+ "menu.effort": {
+  "zh": "推理等级",
+  "en": "Effort"
+ },
+ "effort.providerDefault": {
+  "zh": "Default",
+  "en": "Default"
+ },
+ "status.loading": {
+  "zh": "正在刷新模型列表…",
+  "en": "Refreshing model list…"
+ },
+ "error.action": {
+  "zh": "模型操作失败：{message}",
+  "en": "Model operation failed: {message}"
+ },
+ "action.reload": {
+  "zh": "重新加载",
+  "en": "Reload"
+ },
+ "warning.groupLoad": {
+  "zh": "{name} 加载失败：{message}",
+  "en": "{name} failed to load: {message}"
+ },
+ "empty.models": {
+  "zh": "没有可用的模型。",
+  "en": "No models available."
+ },
+ "blocked.composer": {
+  "zh": "当前模型不可用，请先选择模型",
+  "en": "This model is unavailable — select one to continue"
+ },
+ "empty.efforts": {
+  "zh": "当前模型未提供推理等级。",
+  "en": "This model provides no reasoning effort levels."
+ }
+}

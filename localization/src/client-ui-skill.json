@@ -1,0 +1,22 @@
+{
+ "row.running": {
+  "zh": "正在加载 skill",
+  "en": "Loading skill"
+ },
+ "row.failed": {
+  "zh": "skill 加载失败",
+  "en": "Skill load failed"
+ },
+ "row.stopped": {
+  "zh": "skill 加载已中止",
+  "en": "Skill load stopped"
+ },
+ "row.instructions": {
+  "zh": "说明",
+  "en": "Instructions"
+ },
+ "menu.userOnly": {
+  "zh": "仅用户",
+  "en": "user-only"
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "row.defineTitle": {
+  "zh": "注册 Cordis 插件",
+  "en": "Register Cordis Plugin"
+ },
+ "row.runTitle": {
+  "zh": "运行 Cordis 插件",
+  "en": "Run Cordis Plugin"
+ },
+ "row.updateTitle": {
+  "zh": "更新 Cordis 插件",
+  "en": "Update Cordis Plugin"
+ },
+ "row.stopTitle": {
+  "zh": "停止 Cordis 插件",
+  "en": "Stop Cordis Plugin"
+ },
+ "row.removeTitle": {
+  "zh": "移除 Cordis 插件",
+  "en": "Remove Cordis Plugin"
+ },
+ "purpose.missing": {
+  "zh": "(未填写用途)",
+  "en": "(no purpose given)"
+ },
+ "status.idle": {
+  "zh": "待激活",
+  "en": "Ready"
+ },
+ "status.awaitingApproval": {
+  "zh": "待审批",
+  "en": "Awaiting approval"
+ },
+ "status.failed": {
+  "zh": "运行失败",
+  "en": "Run failed"
+ },
+ "status.clientPending": {
+  "zh": "Client 待激活",
+  "en": "Client ready to activate"
+ },
+ "status.running": {
+  "zh": "运行中",
+  "en": "Running"
+ },
+ "status.removed": {
+  "zh": "已移除",
+  "en": "Removed"
+ },
+ "status.superseded": {
+  "zh": "已有更新",
+  "en": "Newer run available"
+ },
+ "run.removed": {
+  "zh": "包已不存在",
+  "en": "This package no longer exists"
+ },
+ "run.superseded": {
+  "zh": "已有更新的运行卡片，请查看下方",
+  "en": "A newer run card is available below"
+ },
+ "panel.hint": {
+  "zh": "运行控制在左下角设置上方的 Cordis 面板",
+  "en": "Run controls live in the Cordis panel above Settings"
+ },
+ "panel.plugins.aria": {
+  "zh": "Cordis 插件",
+  "en": "Cordis plugins"
+ },
+ "panel.approvals.aria": {
+  "zh": "Cordis 审批",
+  "en": "Cordis approvals"
+ },
+ "panel.trigger": {
+  "zh": "Cordis Plugin",
+  "en": "Cordis Plugin"
+ },
+ "panel.runningCount": {
+  "zh": "{count} running",
+  "en": "{count} running"
+ },
+ "panel.title": {
+  "zh": "Cordis 插件",
+  "en": "Cordis plugins"
+ },
+ "panel.empty": {
+  "zh": "还没有定义任何插件",
+  "en": "No plugins defined yet"
+ },
+ "panel.loading": {
+  "zh": "读取中…",
+  "en": "Reading…"
+ },
+ "panel.readFailed": {
+  "zh": "读取插件清单失败：{message}",
+  "en": "Reading the plugin inventory failed: {message}"
+ },
+ "panel.group.current": {
+  "zh": "当前会话",
+  "en": "This session"
+ },
+ "panel.group.others": {
+  "zh": "其他会话",
+  "en": "Other sessions"
+ },
+ "panel.version": {
+  "zh": "版本",
+  "en": "Version"
+ },
+ "panel.current": {
+  "zh": "当前：{packageId}",
+  "en": "Current: {packageId}"
+ },
+ "panel.next": {
+  "zh": "待切换：{packageId}",
+  "en": "Next: {packageId}"
+ },
+ "action.approve": {
+  "zh": "允许",
+  "en": "Allow"
+ },
+ "action.approveOnce": {
+  "zh": "仅允许此版本",
+  "en": "Allow this version only"
+ },
+ "action.approvePlugin": {
+  "zh": "允许此插件的后续版本",
+  "en": "Allow future versions of this plugin"
+ },
+ "action.decline": {
+  "zh": "拒绝",
+  "en": "Decline"
+ },
+ "action.run": {
+  "zh": "运行",
+  "en": "Run"
+ },
+ "action.stop": {
+  "zh": "停止",
+  "en": "Stop"
+ },
+ "action.remove": {
+  "zh": "移除",
+  "en": "Remove"
+ },
+ "action.retry": {
+  "zh": "重试",
+  "en": "Retry"
+ },
+ "action.rollback": {
+  "zh": "回退",
+  "en": "Roll back"
+ },
+ "render.failedAbdicated": {
+  "zh": "{slot} 渲染失败，已恢复默认界面：",
+  "en": "Rendering failed in {slot}; the default UI was restored:"
+ },
+ "render.failedHeld": {
+  "zh": "{slot} 渲染失败：",
+  "en": "Rendering failed in {slot}:"
+ },
+ "a11y.defining": {
+  "zh": "正在定义插件",
+  "en": "Defining the plugin"
+ },
+ "a11y.failed": {
+  "zh": "定义失败",
+  "en": "Definition failed"
+ },
+ "a11y.stopped": {
+  "zh": "定义已中断",
+  "en": "Definition interrupted"
+ },
+ "body.source": {
+  "zh": "插件代码",
+  "en": "Plugin source"
+ },
+ "body.hostCode": {
+  "zh": "Host",
+  "en": "Host"
+ },
+ "body.clientCode": {
+  "zh": "Client",
+  "en": "Client"
+ },
+ "body.output": {
+  "zh": "结果",
+  "en": "Result"
+ },
+ "body.copy": {
+  "zh": "复制",
+  "en": "Copy"
+ },
+ "body.copied": {
+  "zh": "已复制",
+  "en": "Copied"
+ }
+}

@@ -1,0 +1,642 @@
+{
+ "view.chat": {
+  "zh": "对话",
+  "en": "Chat"
+ },
+ "hint.goal": {
+  "zh": "输入目标，智能体将持续执行",
+  "en": "describe the objective for a long-running task"
+ },
+ "hint.goal.active": {
+  "zh": "当前目标进行中。可输入 edit 修改 / pause 暂停 / resume 继续 / clear 清除",
+  "en": "goal active — edit / pause / resume / clear"
+ },
+ "placeholder.default": {
+  "zh": "给智能体发消息",
+  "en": "Message the agent"
+ },
+ "placeholder.unavailable": {
+  "zh": "会话不可用",
+  "en": "Session unavailable"
+ },
+ "placeholder.parentOffline": {
+  "zh": "父会话已离线，无法继续发送；仍可停止当前运行",
+  "en": "Parent session offline; sending is unavailable but you can still stop the run"
+ },
+ "placeholder.hero": {
+  "zh": "描述你想要构建的内容",
+  "en": "Describe what you want to build"
+ },
+ "placeholder.workspace": {
+  "zh": "选择一个工作区开始",
+  "en": "Choose a workspace to start"
+ },
+ "input.commands": {
+  "zh": "命令",
+  "en": "Commands"
+ },
+ "input.stop": {
+  "zh": "停止生成",
+  "en": "Stop generating"
+ },
+ "input.send": {
+  "zh": "发送消息",
+  "en": "Send message"
+ },
+ "placeholder.steerQueue": {
+  "zh": "Cmd/Ctrl+Enter 插话发送全部排队消息",
+  "en": "Cmd/Ctrl+Enter steers all queued messages"
+ },
+ "input.accessMode": {
+  "zh": "访问模式，当前：{name}",
+  "en": "Access mode, current: {name}"
+ },
+ "image.dropTitle": {
+  "zh": "图片拖动到此处即可添加",
+  "en": "Drag images here to add them"
+ },
+ "image.dropDesc": {
+  "zh": "最多 {count} 张，每张 {size}",
+  "en": "Up to {count} images, {size} each"
+ },
+ "image.dropBlocked": {
+  "zh": "当前无法添加图片",
+  "en": "Images cannot be added right now"
+ },
+ "image.pending": {
+  "zh": "待发送图片",
+  "en": "Pending images"
+ },
+ "image.openOriginal": {
+  "zh": "查看原图",
+  "en": "View original"
+ },
+ "image.openOriginalLabel": {
+  "zh": "{label}，点击查看原图",
+  "en": "{label}, click to view original"
+ },
+ "image.remove": {
+  "zh": "移除图片 {name}",
+  "en": "Remove image {name}"
+ },
+ "image.scrollLeft": {
+  "zh": "向左滚动图片",
+  "en": "Scroll images left"
+ },
+ "image.scrollRight": {
+  "zh": "向右滚动图片",
+  "en": "Scroll images right"
+ },
+ "image.original": {
+  "zh": "原图",
+  "en": "Original image"
+ },
+ "image.label": {
+  "zh": "图片",
+  "en": "Image"
+ },
+ "image.loadFailed": {
+  "zh": "图片加载失败，点击重试",
+  "en": "Image failed to load; click to retry"
+ },
+ "image.loading": {
+  "zh": "图片加载中…",
+  "en": "Loading image…"
+ },
+ "image.preview": {
+  "zh": "原图预览",
+  "en": "Original image preview"
+ },
+ "image.closePreview": {
+  "zh": "关闭原图预览",
+  "en": "Close original image preview"
+ },
+ "image.serviceUnavailable": {
+  "zh": "图片读取服务不可用",
+  "en": "Image loading service unavailable"
+ },
+ "image.unsupportedType": {
+  "zh": "仅支持 PNG、JPG、WebP、GIF 格式的图片",
+  "en": "Only PNG, JPG, WebP, and GIF images are supported"
+ },
+ "image.tooMany": {
+  "zh": "一条消息最多添加 {count} 张图片",
+  "en": "A message can include up to {count} images"
+ },
+ "image.fileTooLarge": {
+  "zh": "单张图片不能超过 {size}",
+  "en": "Each image must be smaller than {size}"
+ },
+ "image.totalTooLarge": {
+  "zh": "图片总大小超过 {size}，请移除部分图片",
+  "en": "Images exceed {size} in total; remove some and try again"
+ },
+ "image.tooManyPixels": {
+  "zh": "图片分辨率过大，请压缩后重试",
+  "en": "Image resolution is too high; compress it and try again"
+ },
+ "image.modelUnsupported": {
+  "zh": "当前模型不支持图片，请切换支持图片的模型",
+  "en": "The current model does not support images; switch to a model that does"
+ },
+ "image.subagentUnsupported": {
+  "zh": "子智能体会话暂不支持图片",
+  "en": "Subagent sessions do not support images yet"
+ },
+ "image.sendFailed": {
+  "zh": "图片发送失败（{reason}），请重新添加图片后再试",
+  "en": "Sending images failed ({reason}); re-add them and try again"
+ },
+ "context.aria": {
+  "zh": "上下文已用 {percent}",
+  "en": "{percent} of context used"
+ },
+ "context.used": {
+  "zh": "上下文已用",
+  "en": "of context used"
+ },
+ "context.system": {
+  "zh": "系统提示词",
+  "en": "System prompt"
+ },
+ "context.tools": {
+  "zh": "工具",
+  "en": "Tools"
+ },
+ "context.messages": {
+  "zh": "对话消息",
+  "en": "Messages"
+ },
+ "stats.counts": {
+  "zh": "{turns} 轮 · {steps} 步",
+  "en": "{turns} turns · {steps} steps"
+ },
+ "stats.llm": {
+  "zh": "LLM {duration}",
+  "en": "LLM {duration}"
+ },
+ "stats.toolCall": {
+  "zh": "工具调用 {duration}",
+  "en": "Tool call {duration}"
+ },
+ "stats.ttftAverage": {
+  "zh": "首 token 平均 {duration}",
+  "en": "TTFT avg {duration}"
+ },
+ "stats.tokensPerSecond": {
+  "zh": "{throughput} tok/s",
+  "en": "{throughput} tok/s"
+ },
+ "stats.cacheHit": {
+  "zh": "缓存命中 {percent}%",
+  "en": "Cache hit {percent}%"
+ },
+ "stats.tokens": {
+  "zh": "输入 {input} tok · 输出 {output} tok",
+  "en": "Input {input} tok · Output {output} tok"
+ },
+ "settings.enter.title": {
+  "zh": "繁忙时 Enter 键行为",
+  "en": "Enter behavior while busy"
+ },
+ "settings.enter.description": {
+  "zh": "仅在智能体运行时生效；Cmd/Ctrl+Enter 使用另一行为",
+  "en": "Busy only; Cmd/Ctrl+Enter uses the other behavior"
+ },
+ "settings.enter.queue": {
+  "zh": "排队发送",
+  "en": "Queue"
+ },
+ "settings.enter.steer": {
+  "zh": "插话发送",
+  "en": "Steer"
+ },
+ "access.confirm.title": {
+  "zh": "确认启用 Full access？",
+  "en": "Enable Full access?"
+ },
+ "access.confirm.description": {
+  "zh": "启用 Full access 后，agent 将减少确认步骤，并且可以直接执行更多操作，包括敏感操作、文件修改或外部命令。仅建议在你信任当前任务时使用。",
+  "en": "Full access reduces confirmation steps and lets the agent perform more actions directly, including sensitive operations, file changes, or external commands. Only use it when you trust the current task."
+ },
+ "access.confirm.acknowledge": {
+  "zh": "我已了解风险，并愿意继续",
+  "en": "I understand the risks and want to continue"
+ },
+ "access.confirm.cancel": {
+  "zh": "取消",
+  "en": "Cancel"
+ },
+ "access.confirm.enable": {
+  "zh": "启用 Full access",
+  "en": "Enable Full access"
+ },
+ "hero.headline": {
+  "zh": "探索未至之境",
+  "en": "Into the Unknown"
+ },
+ "hero.preview": {
+  "zh": "预览版",
+  "en": "Preview"
+ },
+ "hero.chooseWorkspace": {
+  "zh": "选择工作区",
+  "en": "Choose workspace"
+ },
+ "session.hierarchy": {
+  "zh": "会话层级",
+  "en": "Session hierarchy"
+ },
+ "details.title": {
+  "zh": "详情",
+  "en": "Details"
+ },
+ "details.close": {
+  "zh": "关闭详情",
+  "en": "Close details"
+ },
+ "details.empty": {
+  "zh": "点击消息流中的工具行查看详情",
+  "en": "Click a tool row in the message flow to view its details"
+ },
+ "details.notInWindow": {
+  "zh": "该调用不在当前窗口内",
+  "en": "This call is outside the current window"
+ },
+ "details.input": {
+  "zh": "输入",
+  "en": "Input"
+ },
+ "details.output": {
+  "zh": "输出",
+  "en": "Output"
+ },
+ "details.running": {
+  "zh": "运行中…",
+  "en": "Running…"
+ },
+ "todo.title": {
+  "zh": "任务",
+  "en": "To-dos"
+ },
+ "todo.progress.done": {
+  "zh": "{done} 已完成",
+  "en": "{done} completed"
+ },
+ "todo.progress.active": {
+  "zh": "{active} 进行中",
+  "en": "{active} in progress"
+ },
+ "todo.progress.pending": {
+  "zh": "{pending} 待处理",
+  "en": "{pending} pending"
+ },
+ "todo.rowTitle": {
+  "zh": "更新任务清单",
+  "en": "Update to-do list"
+ },
+ "todo.completed": {
+  "zh": "{done}/{total} 已完成",
+  "en": "{done}/{total} completed"
+ },
+ "chat.loadingHistory": {
+  "zh": "载入历史…",
+  "en": "Loading history…"
+ },
+ "chat.loadError": {
+  "zh": "历史加载失败：{message}（{code}）",
+  "en": "Failed to load history: {message} ({code})"
+ },
+ "chat.loadOlder": {
+  "zh": "加载更早",
+  "en": "Load earlier"
+ },
+ "chat.toBottom": {
+  "zh": "回到底部",
+  "en": "Back to bottom"
+ },
+ "message.extraBlock": {
+  "zh": "附加内容块",
+  "en": "Extra content block"
+ },
+ "message.contextInjection": {
+  "zh": "上下文注入",
+  "en": "Context injection"
+ },
+ "message.contextRecall": {
+  "zh": "跨会话召回",
+  "en": "Session recall"
+ },
+ "message.context.instructions.loaded": {
+  "zh": "已载入",
+  "en": "loaded"
+ },
+ "message.context.instructions.added": {
+  "zh": "已新增",
+  "en": "added"
+ },
+ "message.context.instructions.updated": {
+  "zh": "已更新",
+  "en": "updated"
+ },
+ "message.context.instructions.removed": {
+  "zh": "已移除",
+  "en": "removed"
+ },
+ "message.context.catalog.replaced": {
+  "zh": "替换目录",
+  "en": "Replacement catalog"
+ },
+ "message.context.catalog.more": {
+  "zh": "…还有 {count} 条",
+  "en": "… {count} more"
+ },
+ "message.context.snapshot.supersedes": {
+  "zh": "取代先前的快照",
+  "en": "Supersedes earlier snapshots"
+ },
+ "message.context.relay.from": {
+  "zh": "来自会话 {session}",
+  "en": "From session {session}"
+ },
+ "message.context.recall.counts": {
+  "zh": "保留 {retained} 条 · 省略 {omitted} 条",
+  "en": "{retained} kept · {omitted} omitted"
+ },
+ "message.context.recall.truncated": {
+  "zh": "已截断",
+  "en": "truncated"
+ },
+ "message.compaction": {
+  "zh": "上下文已压缩",
+  "en": "Context compacted"
+ },
+ "message.compaction.running": {
+  "zh": "正在压缩…",
+  "en": "Compacting context…"
+ },
+ "message.compaction.completed": {
+  "zh": "已压缩 {items} 条历史记录（约 {tokens} tokens）",
+  "en": "Compacted {items} history items (~{tokens} tokens)"
+ },
+ "message.compaction.expand": {
+  "zh": "点击查看压缩摘要",
+  "en": "View compaction summary"
+ },
+ "message.compaction.unavailable": {
+  "zh": "压缩摘要不可用",
+  "en": "Compaction summary unavailable"
+ },
+ "message.unknownSurface": {
+  "zh": "未知 surface 事件：{type}",
+  "en": "Unknown surface event: {type}"
+ },
+ "message.unknownBlock": {
+  "zh": "未知内容块",
+  "en": "Unknown content block"
+ },
+ "message.stopped": {
+  "zh": "已停止",
+  "en": "Stopped"
+ },
+ "message.branch": {
+  "zh": "在新对话中分支",
+  "en": "Branch into a new conversation"
+ },
+ "message.branchUnavailable": {
+  "zh": "仅可从已完成轮次的最后一条消息分支",
+  "en": "Available only on the last message of a completed turn"
+ },
+ "message.retry.active": {
+  "zh": "正在重试模型请求",
+  "en": "Retrying model request"
+ },
+ "message.retry.cancelled": {
+  "zh": "模型请求重试已取消",
+  "en": "Model request retry cancelled"
+ },
+ "message.retry.started": {
+  "zh": "已重试模型请求",
+  "en": "Retried model request"
+ },
+ "message.retry.scheduled": {
+  "zh": "等待重试模型请求",
+  "en": "Waiting to retry model request"
+ },
+ "message.retry.status": {
+  "zh": "{label}（{retry}/{maximum}） · {seconds}s",
+  "en": "{label} ({retry}/{maximum}) · {seconds}s"
+ },
+ "message.retry.delay": {
+  "zh": "重试延迟：",
+  "en": "Retry delay: "
+ },
+ "message.retry.failure": {
+  "zh": "失败原因：",
+  "en": "Failure reason: "
+ },
+ "message.turnError": {
+  "zh": "本轮运行失败",
+  "en": "This turn failed"
+ },
+ "message.maxTokens": {
+  "zh": "已达到输出 token 上限",
+  "en": "Output token limit reached"
+ },
+ "message.maxTokens.hint": {
+  "zh": "回答被截断，已有输出保留在对话中。发送“继续”可让模型接着输出。",
+  "en": "The reply was cut off; earlier output is preserved in the conversation. Send \"continue\" to let the model resume."
+ },
+ "message.ranFor": {
+  "zh": "用时 {duration}",
+  "en": "Ran for {duration}"
+ },
+ "message.ttft": {
+  "zh": "首 token {seconds}秒",
+  "en": "TTFT {seconds}s"
+ },
+ "message.tokensPerSecond": {
+  "zh": "{tps} tok/s",
+  "en": "{tps} tok/s"
+ },
+ "duration.seconds": {
+  "zh": "{seconds}秒",
+  "en": "{seconds}s"
+ },
+ "duration.minutes": {
+  "zh": "{minutes}分{seconds}秒",
+  "en": "{minutes}m {seconds}s"
+ },
+ "command.running": {
+  "zh": "执行中…",
+  "en": "Running…"
+ },
+ "command.failed": {
+  "zh": "命令失败",
+  "en": "Command failed"
+ },
+ "command.done": {
+  "zh": "已完成",
+  "en": "Completed"
+ },
+ "command.title": {
+  "zh": "命令",
+  "en": "Command"
+ },
+ "approval.waiting": {
+  "zh": "等待审批",
+  "en": "Waiting for approval"
+ },
+ "approval.detail.aria": {
+  "zh": "审批详情",
+  "en": "Approval details"
+ },
+ "approval.escalation": {
+  "zh": "工具 {toolName} 请求越权执行",
+  "en": "Tool {toolName} requests privileged execution"
+ },
+ "approval.reject": {
+  "zh": "拒绝",
+  "en": "Reject"
+ },
+ "approval.allowOnce": {
+  "zh": "允许一次",
+  "en": "Allow once"
+ },
+ "ask.rowTitle": {
+  "zh": "提问",
+  "en": "Ask question"
+ },
+ "ask.waiting": {
+  "zh": "等待回答",
+  "en": "waiting"
+ },
+ "ask.cancelled": {
+  "zh": "已取消",
+  "en": "cancelled"
+ },
+ "ask.interrupted": {
+  "zh": "已中断",
+  "en": "interrupted"
+ },
+ "ask.answered": {
+  "zh": "{answered}/{total} 已回答",
+  "en": "{answered}/{total} answered"
+ },
+ "bash.running": {
+  "zh": "运行中",
+  "en": "Running"
+ },
+ "bash.failed": {
+  "zh": "失败",
+  "en": "Failed"
+ },
+ "bash.stopped": {
+  "zh": "已停止",
+  "en": "Stopped"
+ },
+ "row.running": {
+  "zh": "运行中",
+  "en": "Running"
+ },
+ "row.failed": {
+  "zh": "失败",
+  "en": "Failed"
+ },
+ "row.stopped": {
+  "zh": "已停止",
+  "en": "Stopped"
+ },
+ "queue.count": {
+  "zh": "{n} 条排队消息",
+  "en": "{n} queued messages"
+ },
+ "queue.edit": {
+  "zh": "编辑排队消息",
+  "en": "Edit queued message"
+ },
+ "queue.edit.unsupported": {
+  "zh": "包含非文本内容，暂不支持编辑",
+  "en": "Contains non-text content; editing is not supported yet"
+ },
+ "queue.save": {
+  "zh": "保存排队消息",
+  "en": "Save queued message"
+ },
+ "queue.cancelEdit": {
+  "zh": "取消编辑",
+  "en": "Cancel editing"
+ },
+ "queue.remove": {
+  "zh": "删除排队消息",
+  "en": "Remove queued message"
+ },
+ "queue.steer": {
+  "zh": "插话发送",
+  "en": "Steer queued message"
+ },
+ "queue.steer.unavailable": {
+  "zh": "仅运行中可插话发送",
+  "en": "Steering is available only while the agent is running"
+ },
+ "queue.editFailed": {
+  "zh": "编辑失败：这条消息可能已经开始发送。",
+  "en": "Edit failed: this message may have already started sending."
+ },
+ "queue.removeFailed": {
+  "zh": "删除失败：这条消息可能已经开始发送。",
+  "en": "Removal failed: this message may have already started sending."
+ },
+ "queue.steerFailed": {
+  "zh": "插话发送失败，请重试。",
+  "en": "Steering failed. Try again."
+ },
+ "terminal.signal": {
+  "zh": "信号 {signal}",
+  "en": "signal {signal}"
+ },
+ "terminal.exitCode": {
+  "zh": "退出码 {code}",
+  "en": "exit code {code}"
+ },
+ "terminal.running": {
+  "zh": "运行中",
+  "en": "Running"
+ },
+ "terminal.failed": {
+  "zh": "失败",
+  "en": "Failed"
+ },
+ "terminal.done": {
+  "zh": "已完成",
+  "en": "Done"
+ },
+ "terminal.noOutput": {
+  "zh": "无输出",
+  "en": "No output"
+ },
+ "terminal.collapseAria": {
+  "zh": "收起输出",
+  "en": "Collapse output"
+ },
+ "terminal.expandAria": {
+  "zh": "展开其余 {n} 行输出",
+  "en": "Expand the remaining {n} output lines"
+ },
+ "terminal.expandRest": {
+  "zh": "… 其余 {n} 行",
+  "en": "… {n} more lines"
+ },
+ "json.truncated": {
+  "zh": "… 已截断，共 {total} 字符",
+  "en": "… truncated, {total} characters total"
+ },
+ "clock.md": {
+  "zh": "{m}月{d}日",
+  "en": "{m}/{d}"
+ },
+ "clock.ymd": {
+  "zh": "{y}年{m}月{d}日",
+  "en": "{y}-{m}-{d}"
+ }
+}

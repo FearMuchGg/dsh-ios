@@ -1,0 +1,50 @@
+{
+ "action.like": {
+  "zh": "好的回答",
+  "en": "Good response"
+ },
+ "action.likeActive": {
+  "zh": "取消标记",
+  "en": "Remove rating"
+ },
+ "action.dislike": {
+  "zh": "有问题的回答",
+  "en": "Bad response"
+ },
+ "action.dislikeActive": {
+  "zh": "取消标记",
+  "en": "Remove rating"
+ },
+ "note.open": {
+  "zh": "补充说明",
+  "en": "Add a note"
+ },
+ "note.placeholder": {
+  "zh": "这条回答哪里好，或哪里有问题？（可选）",
+  "en": "What was good, or what went wrong? (optional)"
+ },
+ "note.save": {
+  "zh": "保存",
+  "en": "Save"
+ },
+ "note.cancel": {
+  "zh": "取消",
+  "en": "Cancel"
+ },
+ "note.aria": {
+  "zh": "反馈说明",
+  "en": "Feedback note"
+ },
+ "error.conflict": {
+  "zh": "这条反馈已在别处改动，已显示最新状态",
+  "en": "This feedback changed elsewhere; the latest state is shown"
+ },
+ "error.load": {
+  "zh": "反馈状态加载失败",
+  "en": "Could not load feedback"
+ },
+ "error.generic": {
+  "zh": "反馈保存失败",
+  "en": "Could not save feedback"
+ }
+}

@@ -1,0 +1,362 @@
+{
+ "nav": {
+  "zh": "模型",
+  "en": "Models"
+ },
+ "title": {
+  "zh": "模型",
+  "en": "Models"
+ },
+ "intro": {
+  "zh": "填入各提供方的 API 密钥即可使用其模型。",
+  "en": "Enter your API keys to use models from the following providers."
+ },
+ "edit": {
+  "zh": "编辑",
+  "en": "Edit"
+ },
+ "editProvider": {
+  "zh": "编辑 {provider}",
+  "en": "Edit {provider}"
+ },
+ "remove": {
+  "zh": "删除",
+  "en": "Delete"
+ },
+ "removeProvider": {
+  "zh": "删除 {provider}",
+  "en": "Delete {provider}"
+ },
+ "deleteTitle": {
+  "zh": "删除 {provider}？",
+  "en": "Delete {provider}?"
+ },
+ "deleteDescription": {
+  "zh": "删除 {provider} 会移除其配置；其使用的凭证（如有）由其他位置管理，将会保留。",
+  "en": "Deleting {provider} removes its configuration. Any credential it uses is managed elsewhere and will be kept."
+ },
+ "deleteDescriptionWithCredential": {
+  "zh": "删除 {provider} 会移除其配置和存储的 API 密钥。",
+  "en": "Deleting {provider} removes its configuration and stored API key."
+ },
+ "deleteConfirm": {
+  "zh": "删除 {provider}",
+  "en": "Delete {provider}"
+ },
+ "deleting": {
+  "zh": "正在删除 {provider}…",
+  "en": "Deleting {provider}…"
+ },
+ "add": {
+  "zh": "添加提供方",
+  "en": "Add provider"
+ },
+ "provider": {
+  "zh": "提供方",
+  "en": "Provider"
+ },
+ "close": {
+  "zh": "关闭",
+  "en": "Close"
+ },
+ "cancel": {
+  "zh": "取消",
+  "en": "Cancel"
+ },
+ "apply": {
+  "zh": "保存",
+  "en": "Apply"
+ },
+ "applying": {
+  "zh": "保存中…",
+  "en": "Applying…"
+ },
+ "savedProvider": {
+  "zh": "已保存 {provider}。",
+  "en": "Saved {provider}."
+ },
+ "credentialConfigured": {
+  "zh": "API 密钥已配置",
+  "en": "API key configured"
+ },
+ "credentialMissing": {
+  "zh": "API 密钥缺失",
+  "en": "API key missing"
+ },
+ "readOnly": {
+  "zh": "当前部署的设置文档为只读。",
+  "en": "The settings document is read-only in this deployment."
+ },
+ "loadFailed": {
+  "zh": "加载提供方目录失败",
+  "en": "Loading the provider directory failed"
+ },
+ "conflict": {
+  "zh": "这张卡片打开期间，这些设置已被其他地方改动。请关闭后重新打开，在当前值上编辑。",
+  "en": "Someone else changed these settings while this card was open. Close it and reopen to edit the current values."
+ },
+ "retry": {
+  "zh": "重试",
+  "en": "Retry"
+ },
+ "keyInput": {
+  "zh": "API 密钥",
+  "en": "API key"
+ },
+ "keyPlaceholder": {
+  "zh": "输入 API 密钥",
+  "en": "Enter your API key"
+ },
+ "keyPlaceholderNative": {
+  "zh": "输入 API 密钥，或留空使用环境认证",
+  "en": "Enter an API key, or leave blank to use environment authentication"
+ },
+ "keyStored": {
+  "zh": "已配置——输入新值可替换",
+  "en": "Configured — enter a new value to replace"
+ },
+ "keyEnvLocked": {
+  "zh": "由启动环境提供（只读）",
+  "en": "Provided by the launch environment (read-only)"
+ },
+ "customized": {
+  "zh": "自定义设置",
+  "en": "Customized settings"
+ },
+ "baseUrl": {
+  "zh": "API 地址",
+  "en": "Base URL"
+ },
+ "baseUrlDefault": {
+  "zh": "提供方默认",
+  "en": "Provider default"
+ },
+ "models": {
+  "zh": "模型目录",
+  "en": "Models"
+ },
+ "modelsInherited": {
+  "zh": "正在使用适配器默认模型",
+  "en": "Using the adapter defaults"
+ },
+ "modelsCustomized": {
+  "zh": "已自定义模型目录",
+  "en": "Customized model catalog"
+ },
+ "resetModels": {
+  "zh": "恢复默认模型",
+  "en": "Restore defaults"
+ },
+ "model": {
+  "zh": "模型",
+  "en": "Model"
+ },
+ "modelId": {
+  "zh": "模型 ID",
+  "en": "Model ID"
+ },
+ "modelName": {
+  "zh": "显示名称",
+  "en": "Display name"
+ },
+ "modelNamePlaceholder": {
+  "zh": "留空时使用模型 ID",
+  "en": "Uses the model ID when empty"
+ },
+ "contextWindow": {
+  "zh": "上下文窗口",
+  "en": "Context window"
+ },
+ "contextWindowPlaceholder": {
+  "zh": "使用提供方默认值",
+  "en": "Uses the provider default"
+ },
+ "maxTokens": {
+  "zh": "最大输出 token 数",
+  "en": "Max output tokens"
+ },
+ "maxTokensPlaceholder": {
+  "zh": "使用提供方默认值",
+  "en": "Uses the provider default"
+ },
+ "modelAdvanced": {
+  "zh": "容量",
+  "en": "Capacities"
+ },
+ "addModel": {
+  "zh": "添加模型",
+  "en": "Add model"
+ },
+ "removeModel": {
+  "zh": "删除模型",
+  "en": "Delete model"
+ },
+ "modelsEmpty": {
+  "zh": "模型选择器中将不显示任何模型；目录外 ID 仍可直接发送。",
+  "en": "No models will be shown in the selector. Unlisted IDs can still be sent directly."
+ },
+ "keyBlank": {
+  "zh": "请输入 API 密钥；留空则保持已存储的密钥。",
+  "en": "Enter the API key, or leave the field empty to keep the stored one."
+ },
+ "keyBlankNew": {
+  "zh": "请输入 API 密钥；若该提供方以其他方式鉴权，可以留空。",
+  "en": "Enter the API key, or leave the field empty if this provider authenticates another way."
+ },
+ "keyIllegalCharacters": {
+  "zh": "该 API 密钥格式错误，请检查。",
+  "en": "This API key is not in a valid format. Please check it."
+ },
+ "modelIdRequired": {
+  "zh": "模型 ID 不能为空。",
+  "en": "Model ID is required."
+ },
+ "modelIdDuplicate": {
+  "zh": "模型 ID 不能重复。",
+  "en": "Model ID must be unique."
+ },
+ "modelNameInvalid": {
+  "zh": "显示名称不能为空。",
+  "en": "Display name cannot be empty."
+ },
+ "modelContextInvalid": {
+  "zh": "上下文窗口必须是正数，例如 131072、256K 或 1M。",
+  "en": "Context window must be a positive count, like 131072, 256K, or 1M."
+ },
+ "modelMaxTokensInvalid": {
+  "zh": "最大输出 token 数必须是正数，例如 8192、64K 或 1M。",
+  "en": "Max output tokens must be a positive count, like 8192, 64K, or 1M."
+ },
+ "advancedHint": {
+  "zh": "其余字段在 settings.yaml 中，请直接编辑对应段。",
+  "en": "Other fields live in settings.yaml; edit that section directly."
+ },
+ "modelCapacityInvalid": {
+  "zh": "容量需为数字，可加 K 或 M 后缀。",
+  "en": "A capacity must be a number, optionally suffixed K or M."
+ },
+ "modelDuplicate": {
+  "zh": "每个模型 ID 只能出现一次。",
+  "en": "Each model ID may appear once."
+ },
+ "modelContextWindow": {
+  "zh": "上下文窗口",
+  "en": "Context window"
+ },
+ "modelMaxTokens": {
+  "zh": "最大输出 token",
+  "en": "Max output tokens"
+ },
+ "fetchModels": {
+  "zh": "获取可用模型",
+  "en": "Fetch available models"
+ },
+ "fetching": {
+  "zh": "正在询问提供方…",
+  "en": "Asking the provider…"
+ },
+ "fetchNeedsBaseUrl": {
+  "zh": "请先填写 API 地址，再获取。",
+  "en": "Enter the base URL first, then fetch."
+ },
+ "fetchEmpty": {
+  "zh": "该提供方没有列出任何模型，请手动添加。",
+  "en": "The provider listed no models. Add them by hand."
+ },
+ "fetchTitle": {
+  "zh": "选择要添加的模型",
+  "en": "Choose models to add"
+ },
+ "fetchDescription": {
+  "zh": "以下是模型提供方的可用模型，勾选要添加的模型。",
+  "en": "These are the models this provider has available. Choose the ones to add."
+ },
+ "fetchAdopt": {
+  "zh": "添加所选",
+  "en": "Add selected"
+ },
+ "customAdd": {
+  "zh": "添加自定义提供方",
+  "en": "Add a custom provider"
+ },
+ "customTitle": {
+  "zh": "自定义提供方",
+  "en": "Custom provider"
+ },
+ "customTag": {
+  "zh": "自定义",
+  "en": "Custom"
+ },
+ "customRoute": {
+  "zh": "Provider ID",
+  "en": "Provider ID"
+ },
+ "customRouteHint": {
+  "zh": "以小写字母开头的标识，在请求中唯一标识该提供方，并用于派生凭据名。",
+  "en": "Lowercase identifier, starting with a letter, that uniquely names this provider in requests and as its credential name."
+ },
+ "customRouteInvalid": {
+  "zh": "需以小写字母开头，之后可用小写字母、数字和短横线。",
+  "en": "Start with a lowercase letter; then lowercase letters, digits, and dashes."
+ },
+ "customRouteTaken": {
+  "zh": "已有提供方使用了这个 ID。",
+  "en": "A provider already uses this ID."
+ },
+ "customDisplayName": {
+  "zh": "显示名称",
+  "en": "Display name"
+ },
+ "customApi": {
+  "zh": "API 协议",
+  "en": "API protocol"
+ },
+ "customApiUnset": {
+  "zh": "未选择",
+  "en": "Not selected"
+ },
+ "customNeedsBaseUrl": {
+  "zh": "自定义提供方需要填写 API 地址。",
+  "en": "A custom provider needs a base URL."
+ },
+ "customNeedsModels": {
+  "zh": "自定义提供方至少需要一个模型。",
+  "en": "A custom provider needs at least one model."
+ },
+ "create": {
+  "zh": "创建提供方",
+  "en": "Create provider"
+ },
+ "creating": {
+  "zh": "创建中…",
+  "en": "Creating…"
+ },
+ "welcomeError": {
+  "zh": "暂时无法保存确认状态，请重试。",
+  "en": "The acknowledgement could not be saved. Please try again."
+ },
+ "onboardingTitle": {
+  "zh": "添加一个 API Key 开始使用",
+  "en": "Add an API key to get started"
+ },
+ "onboardingDescription": {
+  "zh": "配置 DeepSeek 官方模型，即可开始使用。",
+  "en": "Configure the official DeepSeek provider to start building."
+ },
+ "onboardingLater": {
+  "zh": "稍后配置",
+  "en": "Configure later"
+ },
+ "onboardingSave": {
+  "zh": "保存并继续",
+  "en": "Save and continue"
+ },
+ "onboardingSaving": {
+  "zh": "保存中…",
+  "en": "Saving…"
+ },
+ "keyRequired": {
+  "zh": "请输入 API 密钥后继续。",
+  "en": "Enter an API key to continue."
+ }
+}

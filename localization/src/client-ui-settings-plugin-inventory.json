@@ -1,0 +1,74 @@
+{
+ "tab": {
+  "zh": "插件列表",
+  "en": "Plugin list"
+ },
+ "loading": {
+  "zh": "正在读取插件…",
+  "en": "Reading plugins…"
+ },
+ "error": {
+  "zh": "暂时无法读取插件。",
+  "en": "Plugins are temporarily unavailable."
+ },
+ "retry": {
+  "zh": "重试",
+  "en": "Retry"
+ },
+ "search": {
+  "zh": "搜索插件",
+  "en": "Search plugins"
+ },
+ "catalog": {
+  "zh": "插件列表",
+  "en": "Plugin list"
+ },
+ "empty": {
+  "zh": "暂无插件。",
+  "en": "No plugins are available."
+ },
+ "emptySearch": {
+  "zh": "没有匹配的插件。",
+  "en": "No matching plugins."
+ },
+ "enabledTag": {
+  "zh": "已启用",
+  "en": "Enabled"
+ },
+ "disabledTag": {
+  "zh": "已停用",
+  "en": "Disabled"
+ },
+ "configuration": {
+  "zh": "配置状态",
+  "en": "Configuration"
+ },
+ "cordis": {
+  "zh": "Cordis 状态",
+  "en": "Cordis status"
+ },
+ "unobserved": {
+  "zh": "未挂载",
+  "en": "Not mounted"
+ },
+ "pending": {
+  "zh": "等待依赖",
+  "en": "Waiting for dependencies"
+ },
+ "loadingPhase": {
+  "zh": "加载中",
+  "en": "Loading"
+ },
+ "active": {
+  "zh": "已挂载",
+  "en": "Mounted"
+ },
+ "failed": {
+  "zh": "挂载失败",
+  "en": "Mount failed"
+ },
+ "unloading": {
+  "zh": "卸载中",
+  "en": "Unloading"
+ }
+}

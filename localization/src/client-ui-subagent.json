@@ -1,0 +1,134 @@
+{
+ "diagnostic.corrupt": {
+  "zh": "会话记录损坏",
+  "en": "corrupted session record"
+ },
+ "diagnostic.unsupported": {
+  "zh": "子代理记录版本不受支持",
+  "en": "unsupported subagent record version"
+ },
+ "diagnostic.unavailable": {
+  "zh": "会话记录暂不可用",
+  "en": "session record temporarily unavailable"
+ },
+ "duration.seconds": {
+  "zh": "{seconds}秒",
+  "en": "{seconds}s"
+ },
+ "duration.minutes": {
+  "zh": "{minutes}分{seconds}秒",
+  "en": "{minutes}m {seconds}s"
+ },
+ "duration.hours": {
+  "zh": "{hours}小时{minutes}分{seconds}秒",
+  "en": "{hours}h {minutes}m {seconds}s"
+ },
+ "duration.days": {
+  "zh": "{days}天",
+  "en": "{days}d"
+ },
+ "duration.daysHours": {
+  "zh": "{days}天{hours}小时",
+  "en": "{days}d {hours}h"
+ },
+ "duration.months": {
+  "zh": "约{months}个月",
+  "en": "~{months}mo"
+ },
+ "duration.monthsDays": {
+  "zh": "约{months}个月{days}天",
+  "en": "~{months}mo {days}d"
+ },
+ "duration.years": {
+  "zh": "约{years}年",
+  "en": "~{years}y"
+ },
+ "duration.yearsMonths": {
+  "zh": "约{years}年{months}个月",
+  "en": "~{years}y {months}mo"
+ },
+ "duration.exactDays": {
+  "zh": "{days}天{hours}小时{minutes}分{seconds}秒",
+  "en": "{days}d {hours}h {minutes}m {seconds}s"
+ },
+ "duration.exactTitle": {
+  "zh": "总活跃耗时：{duration}",
+  "en": "Total active duration: {duration}"
+ },
+ "loading.label": {
+  "zh": "正在加载子代理…",
+  "en": "Loading subagents…"
+ },
+ "loading.aria": {
+  "zh": "正在加载子代理",
+  "en": "Loading subagents"
+ },
+ "load.error": {
+  "zh": "无法加载子代理",
+  "en": "Unable to load subagents"
+ },
+ "retry": {
+  "zh": "重试",
+  "en": "Retry"
+ },
+ "mode.oneShot": {
+  "zh": "一次性",
+  "en": "one-shot"
+ },
+ "mode.continuable": {
+  "zh": "可继续",
+  "en": "continuable"
+ },
+ "activity.running": {
+  "zh": "正在运行",
+  "en": "running"
+ },
+ "activity.inactive": {
+  "zh": "当前未运行",
+  "en": "not running"
+ },
+ "branch.collapse": {
+  "zh": "收起 {label} 的下级子代理",
+  "en": "Collapse {label} descendants"
+ },
+ "branch.expand": {
+  "zh": "展开 {label} 的下级子代理",
+  "en": "Expand {label} descendants"
+ },
+ "count.total.one": {
+  "zh": "{count} 个子代理",
+  "en": "{count} subagent"
+ },
+ "count.total.other": {
+  "zh": "{count} 个子代理",
+  "en": "{count} subagents"
+ },
+ "count.running.one": {
+  "zh": "{count} 个子代理，正在运行",
+  "en": "{count} subagent running"
+ },
+ "count.running.other": {
+  "zh": "{count} 个子代理，正在运行",
+  "en": "{count} subagents running"
+ },
+ "tree.aria": {
+  "zh": "子代理会话",
+  "en": "Subagent sessions"
+ },
+ "readonly.oneShot.title": {
+  "zh": "一次性子代理记录",
+  "en": "One-shot subagent record"
+ },
+ "readonly.title": {
+  "zh": "此子代理暂时只读",
+  "en": "This subagent is read-only for now"
+ },
+ "readonly.oneShot.body": {
+  "zh": "一次性任务不支持后续消息，可在这里查看完整执行记录。",
+  "en": "One-shot tasks do not accept follow-ups; review the full execution record here."
+ },
+ "readonly.body": {
+  "zh": "父会话当前不在线，重新打开父会话后即可继续发送消息。",
+  "en": "The parent session is offline; reopen it to continue sending messages."
+ }
+}

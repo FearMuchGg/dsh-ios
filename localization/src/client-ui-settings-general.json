@@ -1,0 +1,26 @@
+{
+ "trigger": {
+  "zh": "设置",
+  "en": "Settings"
+ },
+ "title": {
+  "zh": "设置",
+  "en": "Settings"
+ },
+ "close": {
+  "zh": "关闭",
+  "en": "Close"
+ },
+ "openDocument": {
+  "zh": "打开配置文件",
+  "en": "Open configuration file"
+ },
+ "openDocument.error": {
+  "zh": "无法打开配置文件",
+  "en": "Could not open configuration file"
+ },
+ "general.nav": {
+  "zh": "通用设置",
+  "en": "General"
+ }
+}

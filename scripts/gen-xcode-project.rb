@@ -114,8 +114,12 @@ Dir[(app_dir + '*.h').to_s].sort.each { |f| app_group.new_file(File.basename(f))
 xcconfig_ref = app_group.new_file('AppDSH.xcconfig')
 app_group.new_file('Info.plist')
 app_group.new_file('DSH.entitlements')
-app_resource_refs = %w[DSHAssets.xcassets DSHLaunchScreen.storyboard PrivacyInfo.xcprivacy].map { |f| app_group.new_file(f) }
-project.main_group.new_file('README.md')
+app_resource_refs = %w[DSHAssets.xcassets DSHLaunchScreen.storyboard PrivacyInfo.xcprivacy dsh-webui.js].map { |f| app_group.new_file(f) }
+# Источники слоя локализации лежат рядом с приложением, но в бандл идёт
+# только собранный app/dsh-webui.js; шаблон, CSS и словари остаются в
+# репозитории для ревью и пересборки.
+webui_group = app_group.new_group('webui', 'webui')
+Dir[(app_dir + 'webui/*').to_s].sort.each { |f| webui_group.new_file(File.basename(f)) }project.main_group.new_file('README.md')
 project.main_group.new_file('Makefile')
 scripts_group = project.main_group.new_group('scripts', 'scripts')
 Dir[(ROOT + 'scripts/*').to_s].sort.each { |f| scripts_group.new_file(File.basename(f)) }

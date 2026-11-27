@@ -3,6 +3,7 @@
 #   make emulator      build the iSH-ARM64 CLI (needed by rootfs + tests)
 #   make rootfs        build build/root.tar.gz (Alpine + Node 22 + dsh)
 #   make project       (re)generate DSH.xcodeproj (run after adding/removing source files)
+#   make webui         rebuild app/dsh-webui.js (russian UI + phone layout layer)
 #   make app           signed device build (DSH.app)
 #   make install       build + install on the connected iPad (DEVICE=<udid>)
 #   make run           install + launch
@@ -22,10 +23,11 @@ TEAM      ?= YPV49M8592
 DEVICE    ?=                       # udid of the connected device (xcrun devicectl list devices)
 SIM       ?= iPad Air 11-inch (M4)
 BUNDLE_ID ?= com.xnuapp.dsh
+NODE      ?= node
 XCB        = xcodebuild -project $(PROJECT) -scheme $(SCHEME) -configuration Release DSH_DEVELOPMENT_TEAM=$(TEAM)
 DERIVED    = $(shell ls -dt ~/Library/Developer/Xcode/DerivedData/DSH-*/Build/Products 2>/dev/null | head -1)
 
-.PHONY: all emulator rootfs project app install run test test-emu test-rootfs test-sim test-device test-device-unit archive release clean
+.PHONY: all emulator rootfs webui project app install run test test-emu test-webui test-rootfs test-sim test-device test-device-unit archive release clean
 
 all: emulator rootfs project app
 
@@ -42,7 +44,12 @@ emulator:
 rootfs: emulator
 	scripts/build-rootfs.sh
 
-project:
+# Слой русского интерфейса и мобильной вёрстки собирается ДО генерации
+# проекта: DSH.xcodeproj ссылается на app/dsh-webui.js как на ресурс.
+webui:
+	$(NODE) scripts/build-webui.mjs
+
+project: webui
 	ruby scripts/gen-xcode-project.rb
 
 app: project
@@ -54,11 +61,14 @@ install: app
 run: install
 	xcrun devicectl device process launch --device $(DEVICE) --terminate-existing $(BUNDLE_ID)
 
-test: test-emu test-rootfs test-sim
+test: test-emu test-webui test-rootfs test-sim
 
 test-emu: emulator
 	tests/emu-test.sh
 	tests/scripts-test.sh
+
+test-webui: webui
+	$(NODE) tests/webui-test.mjs
 
 test-rootfs: emulator
 	tests/rootfs-test.sh

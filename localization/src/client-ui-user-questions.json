@@ -1,0 +1,62 @@
+{
+ "error.incomplete": {
+  "zh": "请先完成这道问题。",
+  "en": "Please complete this question first."
+ },
+ "error.unanswered": {
+  "zh": "请选择一个选项或填写自定义答案。",
+  "en": "Please select an option or enter a custom answer."
+ },
+ "nav.prev": {
+  "zh": "上一题",
+  "en": "Previous question"
+ },
+ "nav.next": {
+  "zh": "下一题",
+  "en": "Next question"
+ },
+ "nav.minimize": {
+  "zh": "收起问题卡片",
+  "en": "Collapse the question card"
+ },
+ "nav.maximize": {
+  "zh": "展开问题卡片",
+  "en": "Expand the question card"
+ },
+ "nav.cancel": {
+  "zh": "放弃整组问题",
+  "en": "Dismiss all questions"
+ },
+ "option.recommended": {
+  "zh": "推荐",
+  "en": "Recommended"
+ },
+ "custom.placeholder": {
+  "zh": "输入你的答案",
+  "en": "Type your answer"
+ },
+ "action.skip": {
+  "zh": "跳过本题",
+  "en": "Skip this question"
+ },
+ "action.next": {
+  "zh": "下一题",
+  "en": "Next"
+ },
+ "plan.header": {
+  "zh": "计划待审",
+  "en": "Plan review"
+ },
+ "plan.approve": {
+  "zh": "确认执行",
+  "en": "Approve"
+ },
+ "plan.decline": {
+  "zh": "拒绝",
+  "en": "Refuse"
+ },
+ "plan.discuss": {
+  "zh": "去聊天里说",
+  "en": "Chat about it"
+ }
+}

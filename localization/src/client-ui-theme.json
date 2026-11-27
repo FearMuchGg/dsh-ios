@@ -1,0 +1,18 @@
+{
+ "appearance.title": {
+  "zh": "外观",
+  "en": "Appearance"
+ },
+ "appearance.light": {
+  "zh": "浅色",
+  "en": "Light"
+ },
+ "appearance.dark": {
+  "zh": "深色",
+  "en": "Dark"
+ },
+ "appearance.system": {
+  "zh": "跟随系统",
+  "en": "System"
+ }
+}

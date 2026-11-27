@@ -1,0 +1,74 @@
+{
+ "run.title": {
+  "zh": "{name}",
+  "en": "{name}"
+ },
+ "run.members.one": {
+  "zh": "{count} 个成员",
+  "en": "{count} member"
+ },
+ "run.members.other": {
+  "zh": "{count} 个成员",
+  "en": "{count} members"
+ },
+ "run.empty": {
+  "zh": "没有启动成员",
+  "en": "No members started"
+ },
+ "phase.unassigned": {
+  "zh": "未分阶段",
+  "en": "Unphased"
+ },
+ "phase.empty": {
+  "zh": "空阶段名",
+  "en": "Empty phase name"
+ },
+ "statusCount.running": {
+  "zh": "运行中 {count}",
+  "en": "Running {count}"
+ },
+ "statusCount.completed": {
+  "zh": "已完成 {count}",
+  "en": "Completed {count}"
+ },
+ "statusCount.failed": {
+  "zh": "失败 {count}",
+  "en": "Failed {count}"
+ },
+ "statusCount.cancelled": {
+  "zh": "已取消 {count}",
+  "en": "Cancelled {count}"
+ },
+ "statusCount.interrupted": {
+  "zh": "已中断 {count}",
+  "en": "Interrupted {count}"
+ },
+ "member.empty": {
+  "zh": "空成员名",
+  "en": "Empty member name"
+ },
+ "member.open": {
+  "zh": "打开 {name}",
+  "en": "Open {name}"
+ },
+ "status.running": {
+  "zh": "运行中",
+  "en": "Running"
+ },
+ "status.completed": {
+  "zh": "已完成",
+  "en": "Completed"
+ },
+ "status.failed": {
+  "zh": "失败",
+  "en": "Failed"
+ },
+ "status.cancelled": {
+  "zh": "已取消",
+  "en": "Cancelled"
+ },
+ "status.interrupted": {
+  "zh": "已中断",
+  "en": "Interrupted"
+ }
+}
