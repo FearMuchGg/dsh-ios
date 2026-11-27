@@ -60,10 +60,14 @@ jobs:
           ruby --version
           brew --version | head -n 1
 
-      - name: Установить meson, ninja и lld
+      - name: Установить meson, ninja, lld и libarchive
         run: |
           set -euo pipefail
-          brew install meson lld
+          # libarchive нужен tools/fakefsify: без него meson молча не создаёт
+          # fakefsify/unfakefsify, а scripts/build-rootfs.sh падает уже после
+          # успешной сборки эмулятора. На локальной машине он обычно уже есть
+          # как зависимость Homebrew, на чистом раннере — нет.
+          brew install meson lld libarchive
           lld_bin="$(brew --prefix lld)/bin"
           export PATH="$lld_bin:$PATH"
           echo "$lld_bin" >> "$GITHUB_PATH"
@@ -72,6 +76,7 @@ jobs:
           for tool in meson ninja ld.lld; do
             command -v "$tool" >/dev/null || { echo "::error::не найден $tool"; exit 1; }
           done
+          brew list --versions libarchive
 
       - name: Установить Ruby-гем xcodeproj
         run: |
