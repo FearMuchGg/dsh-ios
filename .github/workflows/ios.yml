@@ -177,6 +177,10 @@ jobs:
           test -f "$app/root.tar.gz"
           test -f "$app/root.tar.gz.sha256"
           echo "root.tar.gz: $(du -h "$app/root.tar.gz" | cut -f1)"
+          # Слой русского интерфейса обязан быть внутри бандла: без него
+          # приложение работает, но UI останется китайским.
+          test -f "$app/dsh-webui.js"
+          echo "dsh-webui.js: $(wc -c < "$app/dsh-webui.js") байт"
 
           # Структура IPA — Payload/DSH.app; никаких ExportOptions и подписи.
           rm -rf build/ipa
