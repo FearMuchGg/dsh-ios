@@ -112,8 +112,12 @@ function main() {
                 const { re, groups } = templateRegex(zh);
                 templates.push({ re, ru: templateRussian(ru, groups) });
             } else {
-                if (!zhToRu.has(zh)) zhToRu.set(zh, new Set());
-                zhToRu.get(zh).add(ru);
+                // Считаем варианты: нужен и счётчик для выбора основного
+                // перевода, и сам набор, чтобы отличить «однозначно» от
+                // «неоднозначно».
+                if (!zhToRu.has(zh)) zhToRu.set(zh, new Map());
+                const counts = zhToRu.get(zh);
+                counts.set(ru, (counts.get(ru) ?? 0) + 1);
             }
         }
     }
@@ -128,17 +132,26 @@ function main() {
             templates.push({ re, ru: templateRussian(ru, groups) });
             continue;
         }
-        if (!zhToRu.has(zh)) zhToRu.set(zh, new Set());
-        zhToRu.get(zh).add(ru);
+        // Статические строки — приоритетный источник: они заданы вручную
+        // иначе, чем словари, и не должны «перевешиваться» счётчиком.
+        if (!zhToRu.has(zh)) zhToRu.set(zh, new Map());
+        const counts = zhToRu.get(zh);
+        counts.set(ru, (counts.get(ru) ?? 0) + 1000);
     }
 
     // Одна и та же китайская строка с разными переводами в разных экранах:
-    // точная замена такой строки невозможна, оставляем её только в парах
-    // (там контекст известен по en).
+    // для словарей работает точная пара (zh+en), а для DOM-замены нужен один
+    // вариант. Берём самый частый: в интерфейсе одинаковые строки чаще всего
+    // и означают одно и то же («Сохранить» встречается втрое чаще
+    // «Применить»), а редкий вариант останется рабочим через словарь.
     const zhOnly = {};
-    for (const [zh, set] of zhToRu) {
-        const values = [...set];
-        if (values.length === 1) zhOnly[zh] = values[0];
+    for (const [zh, counts] of zhToRu) {
+        let best = null;
+        let bestCount = -1;
+        for (const [value, count] of counts) {
+            if (count > bestCount) { best = value; bestCount = count; }
+        }
+        if (best !== null) zhOnly[zh] = best;
     }
 
     const css = readFileSync(join(WEBUI_DIR, 'webui.css'), 'utf8');
