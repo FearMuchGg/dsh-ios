@@ -119,7 +119,8 @@ app_resource_refs = %w[DSHAssets.xcassets DSHLaunchScreen.storyboard PrivacyInfo
 # только собранный app/dsh-webui.js; шаблон, CSS и словари остаются в
 # репозитории для ревью и пересборки.
 webui_group = app_group.new_group('webui', 'webui')
-Dir[(app_dir + 'webui/*').to_s].sort.each { |f| webui_group.new_file(File.basename(f)) }project.main_group.new_file('README.md')
+Dir[(app_dir + 'webui/*').to_s].sort.each { |f| webui_group.new_file(File.basename(f)) }
+project.main_group.new_file('README.md')
 project.main_group.new_file('Makefile')
 scripts_group = project.main_group.new_group('scripts', 'scripts')
 Dir[(ROOT + 'scripts/*').to_s].sort.each { |f| scripts_group.new_file(File.basename(f)) }
